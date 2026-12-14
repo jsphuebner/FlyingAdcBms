@@ -23,6 +23,15 @@ The web interface is here: https://github.com/jsphuebner/esp32-web-interface/tre
 
 Binaries are here: https://github.com/jsphuebner/FlyingAdcBms/actions
 
+# VESC BMS protocol
+The master module can emit the BMS frames of the [VESC firmware](https://github.com/vedderb/bldc)
+(`CAN_PACKET_BMS_V_TOT`, `_I`, `_AH_WH`, `_V_CELL`, `_TEMPS`, `_SOC_SOH_TEMP_STAT`) as extended CAN IDs
+`(packet << 8) | vescid`. Set `vescid` to the BMS ID and `vescen` to 1, then set the BMS type to VESC on the VESC side.
+
+Only cells and min/max temperatures of the master module are reported. The VESC-to-BMS commands are not supported.
+If you only need current limiting, `tools/vesc_bms_canmap.sh` configures a static CAN map for the
+`SOC_SOH_TEMP_STAT` frame via the esp32-web-interface instead (leave `vescen` at 0 then).
+
 # Compiling
 You will need the arm-none-eabi toolchain: https://developer.arm.com/open-source/gnu-toolchain/gnu-rm/downloads
 On Ubuntu type
