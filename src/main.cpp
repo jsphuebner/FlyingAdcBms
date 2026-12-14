@@ -43,6 +43,7 @@
 #include "bmsalgo.h"
 #include "bmsio.h"
 #include "selftest.h"
+#include "vescbms.h"
 
 #define PRINT_JSON 0
 
@@ -171,6 +172,7 @@ static void Ms100Task(void)
    canSdo->TriggerTimeout(100);
    canMapExternal->SendAll();
    canMapInternal->SendAll();
+   VescBms::Send();
 }
 
 static void RunSelfTest()
@@ -309,6 +311,7 @@ extern "C" int main(void)
    canMapExternal = &cme;
    CanSdo sdo(&c, &cme);
    canSdo = &sdo;
+   VescBms::Init(&c);
 
    BmsFsm fsm(&cmi, &sdo);
    bmsFsm = &fsm;
